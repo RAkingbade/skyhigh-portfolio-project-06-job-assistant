@@ -1,0 +1,7 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+defusedxml==0.7.1
+idna==3.21
+PyYAML==6.0.4
+requests==2.34.2
+urllib3==2.8.0

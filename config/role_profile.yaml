@@ -1,0 +1,50 @@
+# Role-specific settings. Another user targeting a different role
+# or location edits this file, not the code.
+
+role_words:            # title must contain at least one
+  - cloud
+  - devops
+  - site reliability
+  - sre
+  - platform engineer
+  - infrastructure engineer
+  - systems administrator
+  - linux administrator
+  - support engineer
+
+exclude_words:         # title must contain none of these
+  - senior
+  - sr
+  - staff
+  - principal
+  - lead
+  - manager
+  - director
+  - architect
+  - head
+  - vp
+  - sme
+  - recruiter
+  - mechanical
+  - kernel
+  - embedded
+  - software engineer
+
+max_years: 3           # hide jobs whose minimum experience is above this
+
+location:
+  remote_words: [remote, work from home, home based, home-based, anywhere]
+  us_words: [united states, usa, us, u.s., americas]
+  non_us_words: [united kingdom, uk, london, canada, toronto, ontario, vancouver, india,
+                 germany, emea, apac, europe, poland, brazil, mexico, colombia, argentina,
+                 chile, latam, latin america, australia, japan, singapore, philippines,
+                 ireland, netherlands, france, spain, israel, sweden, taiwan]
+  local_places: [md, maryland, va, virginia, dc, d.c., washington dc,
+                 district of columbia, baltimore, arlington, reston, herndon, bethesda,
+                 columbia, laurel, greenbelt, annapolis, chantilly, sterling, springfield,
+                 fairfax, mclean, fort meade, silver spring, rockville, alexandria]
+
+clearance:
+  accept: [none, sponsor]       # no clearance needed, or they will sponsor it
+  review: [unclear]             # show it, but flag for a human to read
+  reject: [active_required]     # hide it
