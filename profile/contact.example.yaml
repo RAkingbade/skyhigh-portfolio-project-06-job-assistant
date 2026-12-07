@@ -1,0 +1,7 @@
+# Copy this to profile/contact.yaml and fill in your real info.
+# contact.yaml is git-ignored so your phone and email never reach GitHub.
+email: you@example.com
+phone: 555-555-5555
+location: Your City, ST
+linkedin: https://www.linkedin.com/in/your-profile
+github: https://github.com/your-username
