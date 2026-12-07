@@ -1,0 +1,34 @@
+# Which job sources to pull from.
+# To target different companies, edit this file. No code changes needed.
+
+greenhouse:
+  - oddball
+  - grvty
+  - canonical
+  - gitlab
+  - datadog
+  - mongodb
+  - twilio
+  - grafanalabs
+  - fastly
+  - vercel
+  - cockroachlabs
+  - launchdarkly
+  - elastic
+  - pagerduty
+  - cloudflare
+  - nava          # known dead (404). Kept on purpose to prove dead sources don't crash the run.
+
+lever:
+  - cgsfederal
+  - synergyecp
+  - cti-md
+
+ashby:
+  - linear
+  - notion
+  - openai
+
+rss:
+  - name: weworkremotely-devops
+    url: https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss
