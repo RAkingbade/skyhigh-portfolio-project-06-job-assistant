@@ -1,0 +1,163 @@
+# Full base resume for the tailoring engine.
+# Contact info lives in profile/contact.yaml (git-ignored). Never put it here.
+# skills: keyword names from config/keywords.yaml you can honestly claim.
+# tags on each bullet: the keywords that bullet proves.
+
+name: Rebecca Akingbade
+credentials: BS, CSM
+years_experience: 5
+background: regulated financial services
+
+skills:
+  - Troubleshooting
+  - Agile
+  - AWS
+  - CI/CD
+  - Terraform / IaC
+  - Docker
+  - Kubernetes
+  - Python / Bash
+  - Monitoring
+  - Customer communication
+  - Linux
+  - Networking
+  - Cloud security / IAM
+  - Git
+  - Documentation
+
+other_tools: [Jira, Confluence, Excel, Power BI, Salesforce, HubSpot, SAP]
+
+projects:
+  - name: CI/CD Pipeline with GitHub Actions
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-04
+    bullets:
+      - text: "Built a GitHub Actions CI/CD pipeline that lints (Ruff), tests (Pytest, 90% coverage), builds and pushes versioned Docker images to Docker Hub, and deploys to a Kubernetes (kind) cluster with automated smoke tests on every push to main, cutting push-to-deploy time to about 2 minutes."
+        tags: [CI/CD, Docker, Kubernetes, Python / Bash, Git]
+      - text: "Designed quality gates that block failed builds, proved them by intentionally breaking a test, and resolved a failed build caused by missing Docker Hub secrets."
+        tags: [CI/CD, Troubleshooting, Cloud security / IAM]
+
+  - name: Infrastructure Monitoring Stack on AWS
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-05
+    bullets:
+      - text: "Built a monitoring stack on AWS EC2 using Prometheus, Grafana, Node Exporter, and Docker Compose, tracking CPU, memory, disk, network, and load every 15 seconds."
+        tags: [Monitoring, AWS, Docker, Linux]
+      - text: "Wrote PromQL alert rules for high CPU (over 80% for 2 min) and low disk space (over 90%), using pending periods to reduce alert fatigue, and validated them with stress-ng load tests."
+        tags: [Monitoring, Troubleshooting]
+      - text: "Set up a CloudWatch alarm with SNS email notifications to monitor the monitoring server, and documented an on-call runbook for every alert."
+        tags: [Monitoring, AWS, Documentation]
+
+  - name: Production AWS Network with Terraform
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-02
+    bullets:
+      - text: "Built a production-style AWS network as infrastructure as code (IaC) in Terraform, with a reusable VPC module, public and private subnets, a NAT gateway, route tables, and least-privilege security groups, then deployed and cleanly destroyed all 20 resources."
+        tags: [Terraform / IaC, AWS, Networking, Cloud security / IAM]
+      - text: "Diagnosed and fixed deployment failures including an ineligible EC2 instance type, a missing SSH key pair, and an unreachable nginx server, using curl, SSH, and systemctl to isolate the root cause."
+        tags: [Troubleshooting, Linux, AWS]
+
+  - name: Containerized Microservices on Kubernetes
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-03
+    bullets:
+      - text: "Containerized a two-service Python Flask application with Docker using non-root users and layer-cached builds, and deployed it to Kubernetes with ConfigMaps, Secrets, readiness and liveness probes, and resource limits."
+        tags: [Docker, Kubernetes, Python / Bash, Cloud security / IAM]
+      - text: "Proved Kubernetes self-healing, horizontal scaling from 3 to 5 replicas, and zero-downtime rolling updates, verified with a continuous HTTP health-check loop."
+        tags: [Kubernetes, Monitoring, Troubleshooting]
+
+  - name: Static Website on AWS S3 and CloudFront
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-01
+    bullets:
+      - text: "Deployed a static portfolio website to AWS using S3 static hosting and a CloudFront distribution for HTTPS delivery, provisioned entirely through the AWS CLI with a dedicated IAM user."
+        tags: [AWS, Networking, Cloud security / IAM]
+
+  - name: Job Search Assistant (Capstone)
+    repo: https://github.com/RAkingbade/skyhigh-portfolio-project-06-job-assistant
+    bullets:
+      - text: "Built a Python tool that pulls 5,000+ live job listings from Greenhouse, Lever, Ashby, and RSS APIs, normalizes them into one schema, removes duplicates, and filters them with config-driven rules."
+        tags: [Python / Bash, Git, Troubleshooting]
+      - text: "Ran the project as an Agile sprint using GitHub Issues, a Kanban board, feature branches, and self-reviewed pull requests."
+        tags: [Agile, Git, Documentation]
+
+experience:
+  - title: Freelance Customer Success Consultant
+    company: Independent Consulting
+    location: Remote
+    dates: February 2026 – Present
+    bullets:
+      - text: "Partner with 3 small businesses to grow their client base and secure new contracts."
+        tags: [Customer communication]
+      - text: "Manage client pipelines and follow-ups, keeping leads organized from first contact through signed agreement."
+        tags: [Customer communication, Documentation]
+      - text: "Advise business owners on positioning, client communication, and relationship management to improve conversion and retention."
+        tags: [Customer communication]
+
+  - title: Advisor & Risk Specialist
+    company: SECU (State Employees' Credit Union)
+    location: Greenbelt, MD
+    dates: March 2024 – October 2025
+    bullets:
+      - text: "Managed 175+ member accounts, reviewing financial records, resolving account discrepancies, and ensuring data accuracy across member profiles."
+        tags: [Troubleshooting, Customer communication]
+      - text: "Monitored and analyzed transactional data across 175+ accounts, identifying discrepancies and communicating resolution steps to internal stakeholders."
+        tags: [Troubleshooting, Customer communication]
+      - text: "Collaborated with cross-functional teams to streamline operations workflows, increasing efficiency by 20% and reducing annual exposure by $675,000."
+        tags: [Customer communication]
+      - text: "Maintained detailed documentation of member transactions, account histories, and case records to support internal audits and regulatory reviews."
+        tags: [Documentation]
+      - text: "Delivered data-driven operational reports for senior leadership using Excel and Power BI, improving reporting efficiency by 25% and data accuracy by 30%."
+        tags: [Documentation]
+
+  - title: Compliance & Client Solutions Specialist
+    company: First National Bank of PA
+    location: Timonium, MD
+    dates: March 2023 – March 2024
+    bullets:
+      - text: "Identified and escalated 70+ high-risk account situations, enabling proactive resolution and reducing potential losses by an estimated $500,000 annually."
+        tags: [Troubleshooting]
+      - text: "Conducted monthly reviews of 100+ client accounts, resolving discrepancies and ensuring database accuracy, contributing to a 25% reduction in audit findings."
+        tags: [Troubleshooting, Documentation]
+      - text: "Trained 10+ team members on onboarding and account management protocols, reducing documentation errors by 35%."
+        tags: [Documentation, Customer communication]
+      - text: "Partnered with operations teams to streamline account review workflows, cutting processing times by 25% while maintaining full compliance."
+        tags: [Customer communication]
+
+  - title: Client Consultant, Service & Account Management
+    company: Enterprise Holdings
+    location: Rockville, MD
+    dates: November 2021 – January 2023
+    bullets:
+      - text: "Resolved client account inquiries by phone and in writing, improving satisfaction scores by 40%."
+        tags: [Customer communication, Troubleshooting]
+      - text: "Managed account data for 50+ clients in BOSS CRM, ensuring accuracy of agreements, billing records, and service histories."
+        tags: [Documentation]
+      - text: "Identified upsell and retention opportunities through data analysis, contributing to 22% revenue growth and an 18% reduction in client attrition."
+        tags: [Customer communication]
+
+  - title: Customer Success Specialist (Intern)
+    company: Prozzane LLC
+    location: Houston, TX (Remote)
+    dates: June 2021 – September 2021
+    bullets:
+      - text: "Achieved a 94% client satisfaction rate through responsive support and accurate documentation of B2B client accounts and case histories."
+        tags: [Customer communication, Documentation]
+      - text: "Reduced client churn by 15% through proactive outreach and customized solutions."
+        tags: [Customer communication]
+
+education:
+  - school: Bowie State University
+    location: Bowie, MD
+    degree: Bachelor of Science, Biology (Minor in Business Administration)
+    year: 2020
+
+certifications:
+  - Certified ScrumMaster (CSM)
+
+# Short phrases used in the tailored summary when a posting asks for these skills.
+strengths:
+  Customer communication: communicating clearly with customers and stakeholders
+  Troubleshooting: investigating and resolving issues at the root cause
+  Documentation: keeping audit-ready documentation
+  Agile: working in Agile teams
+
+# How much to include in each tailored resume.
+layout:
+  max_projects: 3
+  max_bullets_per_job: 3

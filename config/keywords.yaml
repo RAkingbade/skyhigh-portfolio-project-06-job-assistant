@@ -1,0 +1,25 @@
+# Keywords the tailoring engine looks for in a job posting.
+# The first 12 come straight from research/ROLE-RESEARCH.md (Ticket 0).
+# Each keyword lists the different ways a posting might say it.
+
+keywords:
+  # From Ticket 0 research (top 12)
+  Troubleshooting: [troubleshoot, troubleshooting, debug, debugging, incident, root cause]
+  Agile: [agile, scrum, sprint, kanban, jira]
+  AWS: [aws, amazon web services, ec2, s3, cloudfront, lambda]
+  CI/CD: [ci/cd, ci cd, github actions, jenkins, gitlab ci, pipeline, pipelines]
+  Terraform / IaC: [terraform, infrastructure as code, iac, cloudformation, ansible]
+  Docker: [docker, container, containers, containerized]
+  Kubernetes: [kubernetes, k8s, eks, helm]
+  Python / Bash: [python, bash, shell scripting, scripting]
+  Monitoring: [monitoring, observability, cloudwatch, prometheus, grafana, alerting]
+  Customer communication: [customer, customers, stakeholder, stakeholders, client, clients]
+  Linux: [linux, ubuntu, rhel, centos]
+  Networking: [networking, dns, vpc, subnet, subnets, tcp/ip, load balancer]
+
+  # Seen in research but not top 12. Included so the engine can report them as gaps.
+  Cloud security / IAM: [iam, least privilege, cloud security, security groups]
+  Git: [git, version control, pull request, pull requests]
+  Documentation: [documentation, runbook, runbooks]
+  Azure / GCP: [azure, gcp, google cloud]
+  AWS GovCloud: [govcloud]
