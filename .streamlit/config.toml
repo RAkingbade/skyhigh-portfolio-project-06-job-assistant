@@ -1,0 +1,10 @@
+# Keep the tracker local: only this computer can open it.
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"   # hides the Deploy button: v1 is local-only by design
