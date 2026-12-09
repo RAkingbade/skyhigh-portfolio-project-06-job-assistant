@@ -1,4 +1,4 @@
-"""Local SQLite storage for the job pipeline (Ticket 3).
+"""Local SQLite storage for the job pipeline (Tickets 3 and 4).
 
 One file on disk (data/tracker.db). No hosted database, no always-on server.
 """
@@ -7,7 +7,10 @@ from datetime import date
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "tracker.db"
-STATUSES = ["Saved", "Applied", "Interviewing", "Rejected", "Offer"]
+STATUSES = ["Saved", "Packet Ready", "Reviewed", "Applied", "Interviewing", "Rejected", "Offer", "Skipped"]
+
+# Human decisions recorded after reading a review packet (Ticket 4)
+DECISIONS = {"reviewed": "Reviewed", "sent": "Applied", "skip": "Skipped"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -26,17 +29,33 @@ CREATE TABLE IF NOT EXISTS listings (
     notes         TEXT DEFAULT '',
     date_added    TEXT NOT NULL,
     last_updated  TEXT NOT NULL,
-    last_seen     TEXT
+    last_seen     TEXT,
+    packet_path   TEXT,
+    applied_date  TEXT
 );
 """
 
+# Columns added after the first version. Older databases get them added automatically.
+ADDED_COLUMNS = {"packet_path": "TEXT", "applied_date": "TEXT"}
+
+
+def _migrate(conn):
+    """Add any missing columns to an existing database without touching its data."""
+    existing = {row["name"] for row in conn.execute("PRAGMA table_info(listings)")}
+    for column, kind in ADDED_COLUMNS.items():
+        if column not in existing:
+            # Safe to build this string: column names come from the constant above, never from user input.
+            conn.execute(f"ALTER TABLE listings ADD COLUMN {column} {kind}")
+    conn.commit()
+
 
 def connect(path=DB_PATH):
-    """Open the database (creating the file and table the first time)."""
+    """Open the database (creating or upgrading it if needed)."""
     path.parent.mkdir(exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
 
 
@@ -84,6 +103,34 @@ def update_listing(conn, listing_id, status, notes):
     conn.execute(
         "UPDATE listings SET status = ?, notes = ?, last_updated = ? WHERE id = ?",
         (status, notes, date.today().isoformat(), listing_id),
+    )
+    conn.commit()
+
+
+def set_packet(conn, listing_id, packet_path):
+    """Remember where a listing's review packet is. Moves early-stage listings to 'Packet Ready'
+    but never moves a listing backwards (an Applied job stays Applied)."""
+    conn.execute(
+        """UPDATE listings
+           SET packet_path = ?, last_updated = ?,
+               status = CASE WHEN status IN ('Saved', 'Packet Ready') THEN 'Packet Ready' ELSE status END
+           WHERE id = ?""",
+        (packet_path, date.today().isoformat(), listing_id),
+    )
+    conn.commit()
+
+
+def record_decision(conn, listing_id, decision):
+    """Record the human's decision after reading the packet: reviewed, sent, or skip."""
+    if decision not in DECISIONS:
+        raise ValueError(f"Unknown decision: {decision}")
+    today = date.today().isoformat()
+    applied_date = today if decision == "sent" else None
+    conn.execute(
+        """UPDATE listings
+           SET status = ?, last_updated = ?, applied_date = COALESCE(?, applied_date)
+           WHERE id = ?""",
+        (DECISIONS[decision], today, applied_date, listing_id),
     )
     conn.commit()
 

@@ -61,15 +61,21 @@ def show_list(listings, keywords, resume, contact):
                  "n/a" if base is None else f"{base}%", listing.company, listing.title)
 
 
-def tailor_one(number, listings, keywords, resume, contact):
-    if not 1 <= number <= len(listings):
-        raise SystemExit(f"Pick a number from 1 to {len(listings)}. See: python -m app.tailor --list")
-    listing = listings[number - 1]
+def build_tailoring(listing, keywords, resume, contact):
+    """Tailor the resume to one listing. Shared by this CLI and the review packet (Ticket 4)."""
     result = engine.tailor(listing, resume, keywords, resume.get("layout", {}))
     resume_md = render.resume_markdown(result, resume, contact)
     result["score_before"] = engine.match_score(untailored_markdown(resume, contact), result["asked"])
     score_after = engine.match_score(resume_md, result["asked"])
     report_md = render.report_markdown(result, score_after, engine.TARGET_SCORE)
+    return result, resume_md, report_md, score_after
+
+
+def tailor_one(number, listings, keywords, resume, contact):
+    if not 1 <= number <= len(listings):
+        raise SystemExit(f"Pick a number from 1 to {len(listings)}. See: python -m app.tailor --list")
+    listing = listings[number - 1]
+    result, resume_md, report_md, score_after = build_tailoring(listing, keywords, resume, contact)
 
     folder = OUTPUT_DIR / f"{number:02d}-{slug(listing.company)}-{slug(listing.title)}"
     folder.mkdir(parents=True, exist_ok=True)
